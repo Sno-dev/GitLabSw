@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Guestbook — Entries{% endblock %}
+{% block header %}Guestbook Entries{% endblock %}
+{% block content %}
+  {% if guestbook and guestbook|length > 0 %}
+    <form method="post" action="{{ url_for('clear') }}" style="display:inline">
+      <button type="submit" onclick="return confirm('Clear all guestbook entries?')">Clear Guestbook</button>
+    </form>
+    <p class="muted">Showing latest entries first.</p>
+    <ul>
+      {% for entry in guestbook %}
+        <li class="entry"><strong>{{ entry.name }}</strong> <span class="timestamp">signed at {{ entry.time }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No entries yet. <a href="{{ url_for('sign') }}">Be the first to sign!</a></p>
+  {% endif %}
+{% endblock %}
